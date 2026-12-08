@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+ <title id="title">Sentinel</title><desc id="desc">CVE research, traced from question to evidence.</desc>
+ <rect width="1200" height="320" rx="18" fill="#0b162a"/>
+ <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+ <text x="48" y="55" fill="#22d3ee" font-size="12" font-weight="700" letter-spacing="3">DEFENSIVE VULNERABILITY INTELLIGENCE</text>
+ <text x="48" y="130" fill="#f8fafc" font-size="46" font-weight="700">Sentinel</text>
+ <text x="50" y="175" fill="#cbd5e1" font-size="19">CVE research, traced from question to evidence.</text>
+ <path d="M50 215H410" stroke="#22d3ee" stroke-width="2" opacity=".55"/>
+ <text x="50" y="265" fill="#94a3b8" font-size="13" letter-spacing="1">SOURCE • WORKFLOW • EVIDENCE</text>
+ </g>
+<g fill="none" stroke="#1e3a52" stroke-width="1"><path d="M720 25V295M800 25V295M880 25V295M960 25V295M1040 25V295M1120 25V295M650 80H1170M650 160H1170M650 240H1170"/></g>
+<g fill="#10283d" stroke="#22d3ee"><rect x="725" y="84" width="128" height="44" rx="8"/><rect x="928" y="84" width="166" height="44" rx="8"/><rect x="815" y="206" width="190" height="44" rx="8"/><path d="M853 106H928M1011 128V170H910V206M789 128V170H910" fill="none"/></g>
+<g font-family="monospace" font-size="14" fill="#a5f3fc" text-anchor="middle"><text x="789" y="112">CVE INDEX</text><text x="1011" y="112">ADVISORY / PDF</text><text x="910" y="234">CITED REPORT</text></g>
+<circle cx="910" cy="170" r="6" fill="#22d3ee"/></svg>

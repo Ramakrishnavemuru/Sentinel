@@ -1,0 +1,10 @@
+import { useQuery } from '@tanstack/react-query'
+import { Search, ShieldCheck } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
+import { useState } from 'react'
+import { api, type Patch } from '../lib/api'
+import { Button } from '../components/ui/button'
+import { Card } from '../components/ui/card'
+import { Input } from '../components/ui/input'
+import { ErrorBox, Loading, PageHeader, PatchPanel } from '../components/common'
+export default function Patches(){const [url,setUrl]=useSearchParams();const selected=url.get('cve')||'';const [id,setId]=useState(selected);const patch=useQuery({queryKey:['patch',selected],queryFn:()=>api<Patch>(`/patches/${selected}`),enabled:/^CVE-\d{4}-\d{4,7}$/i.test(selected)});return <><PageHeader eyebrow="Patch intelligence" title="Evidence before action" description="Verify official advisories, affected versions, and documented fixes for a CVE."/><Card className="mb-6 p-6"><form onSubmit={e=>{e.preventDefault();setUrl({cve:id.trim().toUpperCase()})}} className="flex flex-col gap-3 sm:flex-row"><label htmlFor="patch-cve" className="sr-only">CVE ID</label><Input id="patch-cve" value={id} onChange={e=>setId(e.target.value)} placeholder="Enter CVE-YYYY-NNNN"/><Button type="submit"><Search size={16}/> Lookup patch</Button></form></Card>{selected&&!/^CVE-\d{4}-\d{4,7}$/i.test(selected)?<ErrorBox message="Enter a valid CVE ID, such as CVE-2024-12345."/>:patch.isLoading?<Loading/>:patch.error?<ErrorBox message={patch.error.message}/>:patch.data?<PatchPanel patch={patch.data}/>:<Card className="flex min-h-64 flex-col items-center justify-center p-8 text-center"><ShieldCheck className="text-cyan-400" size={30}/><h2 className="mt-4 font-semibold text-white">Start with a CVE ID</h2><p className="mt-2 max-w-sm text-sm text-slate-400">Results distinguish verified fixes from advisory leads and missing evidence.</p></Card>}</>}
